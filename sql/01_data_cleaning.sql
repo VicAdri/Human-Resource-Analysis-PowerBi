@@ -1,3 +1,12 @@
+/*
+==========================================================================================
+ HR Analysis - Step 1: Data cleaning (MySQL 8)
+ Author : Victor Adrian
+ Input  : table `hr` imported from the HR dataset CSV (about 22,000 employees, hires 2000-2020)
+ Output : clean `hr` table with typed dates and an `age` column, used by 02_business_questions.sql
+==========================================================================================
+*/
+
 create database HRproject;
 
 use HRproject;
@@ -54,11 +63,16 @@ else null end;
    alter table hr
    modify column hire_date date;
 
--- Convert hire_date from string to date
+-- 4. Convert termdate from text to date (blank = still employed)
+
+   -- Blank strings cannot be cast to DATE, so set them to NULL first
+   UPDATE hr
+   SET termdate = NULL
+   WHERE TRIM(termdate) = '';
 
    UPDATE hr
    SET termdate = date(str_to_date(termdate, '%Y-%m-%d %H:%i:%s UTC'))
-   WHERE termdate IS NOT NULL AND termdate != ' ';
+   WHERE termdate IS NOT NULL;
 
 -- UPDATE hr SET termdate = IF(termdate = '', NULL, str_to_date(termdate, "%Y-%m-%d %H:%i:%s UTC")) WHERE termdate IS NOT NULL;
 
@@ -70,7 +84,7 @@ else null end;
 
 
 
- -- Add Age column in the table
+ -- 5. Add Age column in the table
  
  alter table hr
  add column age int;
