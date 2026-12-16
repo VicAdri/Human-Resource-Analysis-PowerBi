@@ -1,10 +1,20 @@
+/*
+==========================================================================================
+ HR Analysis - Step 2: Business questions (MySQL 8)
+ Author : Victor Adrian
+ Input  : clean `hr` table from 01_data_cleaning.sql
+ Current employees = age >= 18 and no termination date, or a termination date in the future.
+ Results feed the Power BI dashboard.
+==========================================================================================
+*/
+
 -- BUSINESS QUESTIONS
 
 -- 1. What is the gender breakdown of employees in the company?
    
    select gender, count(*) total
    from hr
-   where age >=18 and termdate is null
+   where age >=18 and (termdate is null or termdate > curdate())
    group by gender
    order by total desc;
      
@@ -12,14 +22,14 @@
 
    select race, count(*) total
    from hr
-   where age >=18 and termdate is null
+   where age >=18 and (termdate is null or termdate > curdate())
    group by race
    order by total desc;
 
 -- 3. What is the age distribution of employees in the company?
    select min(age)youngest, max(age)oldest
    from hr
-   where age >=18 and termdate is null;
+   where age >=18 and (termdate is null or termdate > curdate());
    
    select
   CASE
@@ -32,7 +42,7 @@
   end AS age_group,gender,
   COUNT(*) AS count
 from hr
-where age >=18 and termdate is null
+where age >=18 and (termdate is null or termdate > curdate())
 GROUP BY age_group,gender
 order by age_group;
 
@@ -42,7 +52,7 @@ order by age_group;
 
 select location, COUNT(*) AS total
 from hr
-where age >=18 and termdate is null
+where age >=18 and (termdate is null or termdate > curdate())
 group by location;
 
 -- 5. What is the average length of employment for employees who have been terminated?
@@ -55,14 +65,14 @@ where termdate <= curdate() and termdate is not null  and age >=18;
 
 select department, gender, COUNT(*) AS total
 from hr
-where age >=18 and termdate is null
+where age >=18 and (termdate is null or termdate > curdate())
 group by department, gender
 order by department;
 
 
 select jobtitle, gender, COUNT(*) AS total
 from hr
-where age >=18 and termdate is null
+where age >=18 and (termdate is null or termdate > curdate())
 group by jobtitle, gender
 order by jobtitle;
 
@@ -70,7 +80,7 @@ order by jobtitle;
 
 select jobtitle,COUNT(*) AS total
 from hr
-where age >=18 and termdate is null
+where age >=18 and (termdate is null or termdate > curdate())
 group by jobtitle
 order by total desc;
 
@@ -95,13 +105,13 @@ SELECT department,
 
 select  location_state, COUNT(*) as total 
 from hr 
-where age >=18 and termdate is null
+where age >=18 and (termdate is null or termdate > curdate())
 group by location_state 
 order by total  DESC;
 
 select  location_city, COUNT(*) as total 
 from hr 
-where age >=18 and termdate is null
+where age >=18 and (termdate is null or termdate > curdate())
 group by location_city 
 order by total  DESC;
 
